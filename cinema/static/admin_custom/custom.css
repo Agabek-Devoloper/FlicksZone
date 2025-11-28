@@ -1,0 +1,20 @@
+/* Admin panel fon rangini o‘zgartiraylik */
+body {
+    background: #f0f4ff;
+}
+
+/* Sarlavha rangini o‘zgartirish */
+#header {
+    background: linear-gradient(45deg, #4b79a1, #283e51);
+}
+
+/* Logotip matn rangini o‘zgartirish */
+#site-name {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Admin paneldagi jadval qatorlarini bo‘yash */
+table tr:nth-child(even) {
+    background-color: #e8f0fe;
+}

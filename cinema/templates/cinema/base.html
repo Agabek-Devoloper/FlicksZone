@@ -1,0 +1,147 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <style>
+        /* Navbar gradient and hover */
+        .navbar-custom {
+            background: linear-gradient(90deg, #6f42c1, #007bff);
+            transition: all 0.4s ease;
+        }
+        .navbar-custom .nav-link {
+            color: #fff !important;
+            transition: color 0.3s ease;
+        }
+        .navbar-custom .nav-link:hover {
+            color: #ffdd57 !important;
+        }
+
+        /* Scroll to top button */
+        #scrollToTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none;
+            z-index: 9999;
+            background: linear-gradient(135deg, #6f42c1, #007bff);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+        }
+        #scrollToTopBtn:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: linear-gradient(135deg, #007bff, #6f42c1);
+        }
+
+        footer {
+            background: linear-gradient(90deg, #6f42c1, #007bff);
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom shadow">
+        <div class="container">
+            <!-- <a class="navbar-brand d-flex align-items-center fw-bold text-white" href="{% url 'cinema:movie_list' %}">
+                <img src="{% static 'images/logo.png' %}" alt="Logo" height="32" class="me-2">
+                
+            </a> -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <img style="width: 60px; height: 60px; border-radius: 50px;" src="media/icon/FlicksZone.png">
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'cinema:movie_list' %}">Bas bolim</a>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="{% url 'cinema:genre_list' %}">Janrlar</a>
+                    </li> -->
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'cinema:profile' %}">
+                                <i class="fas fa-user"></i> Profil
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="nav-link btn btn-link text-white p-0">
+                                    <i class="fas fa-sign-out-alt"></i> Shigiw
+                                </button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'cinema:login' %}">
+                                <i class="fas fa-sign-in-alt"></i> Kiriw
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-warning fw-bold" href="{% url 'cinema:register' %}">
+                                <i class="fas fa-user-plus"></i> Dizimnen otiw
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="flex-grow-1 py-4">
+        <div class="container">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-light text-center py-3 mt-auto">
+        &copy; {{ year|default:"2025" }} FlicksZone sayti. Biz sizge turli Kino ham Multfilmlardi usinamaiz!___________________________-Agabek Utepbergenov
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <button id="scrollToTopBtn" onclick="scrollToTop()">⬆️</button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Scroll to top
+        window.onscroll = function() {
+            var btn = document.getElementById("scrollToTopBtn");
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+{% extends 'cinema/base.html' %}
+{% load static %}
+{% load form_tags %}
+
+
+{% block title %}Ro‘yxatdan o‘tish{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header text-white text-center" style="background: linear-gradient(135deg, #6f42c1, #007bff);">
+                    <h3 class="mb-0">👤 Jana Paydalaniwshi</h3>
+                    <p class="small mb-0">Iltimas, Magliwmatinizdi toltirin</p>
+                </div>
+                <br>
+                <br>
+                <div class="card-body">
+                    <form method="post" class="row g-3">
+                        {% csrf_token %}
+
+                        <!-- Username -->
+                        <div class="row mb-3 align-items-center">
+                            <label for="id_username" class="col-sm-3 col-form-label">Atiniz</label>
+                            <div class="col-sm-9">
+                                {{ form.username|add_class:"form-control" }}
+                                {% if form.username.errors %}
+                                    <div class="text-danger small mt-1">{{ form.username.errors|striptags }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="row mb-3 align-items-center">
+                            <label for="id_email" class="col-sm-3 col-form-label">Email</label>
+                            <div class="col-sm-9">
+                                <input type="email" name="email" id="id_email" class="form-control" placeholder="example@gmail.com" required>
+                            </div>
+                        </div>
+
+                        <!-- Parol -->
+                        <div class="row mb-3 align-items-center">
+                            <label for="id_password1" class="col-sm-3 col-form-label">Parol</label>
+                            <div class="col-sm-9">
+                                {{ form.password1|add_class:"form-control" }}
+                                {% if form.password1.errors %}
+                                    <div class="text-danger small mt-1">{{ form.password1.errors|striptags }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Parolni tasdiqlash -->
+                        <div class="row mb-3 align-items-center">
+                            <label for="id_password2" class="col-sm-3 col-form-label">Parolni tastixlan</label>
+                            <div class="col-sm-9">
+                                {{ form.password2|add_class:"form-control" }}
+                                {% if form.password2.errors %}
+                                    <div class="text-danger small mt-1">{{ form.password2.errors|striptags }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-grid mt-4">
+                            <button type="submit" class="btn btn-primary fw-bold">
+                                ✅ Dizimnen otiw
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center bg-light">
+                    <small>
+                        Accountiniz barma?
+                        <a href="{% url 'login' %}" class="text-decoration-none fw-bold text-primary">Kiriw</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

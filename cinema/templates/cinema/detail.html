@@ -1,0 +1,158 @@
+{% block content %}
+<style>
+body {
+    background: linear-gradient(120deg, #e6f2ff, #f2f9ff);
+    font-family: 'Poppins', sans-serif;
+    color: #212121;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+* { box-sizing: inherit; }
+
+.navbar {
+    background: linear-gradient(90deg, #ffecd2, #fcb69f);
+    padding: 20px 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.logo { font-size: 26px; font-weight: bold; background: #ffffff80; padding: 12px 22px; border-radius: 10px; text-decoration: none; color: #212121; }
+.nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+.nav-item { text-decoration: none; color: #212121; background: #ffffffa0; padding: 12px 18px; border-radius: 10px; font-size: 18px; font-weight: 500; transition: 0.3s ease; }
+.nav-item:hover { background: #ffffff; transform: scale(1.08); }
+
+.container {
+    max-width: 800px;
+    width: 95%;
+    margin: 25px auto;
+    background: #ffffffcc;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+h1 { text-align: center; font-size: 2.2rem; margin-bottom: 25px; font-weight: 700; }
+
+.video-container { position: relative; padding-top: 56.25%; height: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 25px; }
+.video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+.buttons { display: flex; flex-direction: column; gap: 18px; margin: 30px 0; }
+.buttons a, .buttons button { background: linear-gradient(90deg, #b2ebf2, #80deea); color: #212121; border: 2px solid #212121; padding: 18px 22px; font-weight: 700; border-radius: 14px; text-decoration: none; font-size: 20px; text-align: center; transition: 0.3s; width: 100%; box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+.buttons a:hover, .buttons button:hover { background: #212121; color: #ffffff; transform: scale(1.03); }
+
+#likeBtn { background: linear-gradient(90deg, #ffb6c1, #ff8a80); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(255,138,128,0.5);} 70% {box-shadow:0 0 0 15px rgba(255,138,128,0);} 100% {box-shadow:0 0 0 0 rgba(255,138,128,0);} }
+
+.comment-section h3 { text-align:center; margin-bottom:18px; font-size:1.8rem; }
+.comment-section form { background:#f9f9f9; padding:20px; border-radius:12px; margin-bottom:28px; }
+.comment-section input, .comment-section textarea { width:100%; padding:14px 16px; margin-bottom:14px; border:1px solid #ccc; border-radius:10px; font-size:17px; }
+.comment-section button { width:100%; background:#212121; color:#fff; border:none; padding:16px; border-radius:10px; font-weight:bold; cursor:pointer; font-size:18px; }
+.comment-section button:hover { background:#424242; }
+
+.comment { background:#e6f2ff; padding:18px; border-radius:10px; margin-bottom:14px; border-left:4px solid #212121; font-size:17px; }
+.comment strong { display:block; font-size:18px; }
+.comment small { color:#555; font-size:14px; }
+
+@media (max-width:768px){
+    .navbar-container { flex-direction:column; align-items:flex-start; }
+    .nav-links { flex-direction:column; width:100%; }
+    .nav-item { width:100%; text-align:center; font-size:20px; padding:16px; }
+    h1 { font-size:2.4rem; }
+    .buttons a, .buttons button { font-size:22px; padding:20px; }
+    .comment-section h3 { font-size:2rem; }
+    .comment-section input, .comment-section textarea { font-size:18px; padding:16px; }
+    .comment-section button { font-size:20px; padding:18px; }
+    .comment { font-size:18px; padding:20px; }
+}
+</style>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="/" class="logo">🎬 FlicksZone</a>
+    <div class="nav-links">
+      <a href="/" class="nav-item">🏠 Bas bolim</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'cinema:profile' %}" class="nav-item">👤 Profil</a>
+      {% else %}
+        <a href="{% url 'cinema:login' %}" class="nav-item">🔐 Kiriw</a>
+        <a href="{% url 'cinema:register' %}" class="nav-item">📝 Dizimnen otiw</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+    <h1>{{ movie.title }}</h1>
+
+    <div class="video-container">
+        {% if movie.video %}
+            <video src="{{ movie.video.url }}" controls autoplay muted></video>
+        {% else %}
+            <p>Kino yaki Multfilm ele qoyilmagan</p>
+        {% endif %}
+    </div>
+
+    <div class="buttons">
+        <a href="{% url 'cinema:movie_list' %}">⬅️ Arqaga</a>
+        <a href="/">🏠 Bas bolim</a>
+        <button id="likeBtn">❤️ Unadi</button>
+    </div>
+
+    <div class="comment-section">
+        <h3>💬 Izoh qoldiring</h3>
+        <form id="commentForm">
+            <input type="text" name="author" placeholder="Atiniz" required>
+            <textarea name="text" rows="3" placeholder="Anıqlamańızdı jazıń..." required></textarea>
+            <button type="submit">Izoh qoldirish</button>
+        </form>
+
+        <div class="comments-list" id="commentsList"></div>
+    </div>
+</div>
+
+<script>
+// Like button
+document.getElementById("likeBtn").addEventListener("click", function(){
+    alert("❤️ `Sizge kino jaqtigooooo!");
+});
+
+// LocalStorage bilan 3 kunlik comment saqlash
+const commentsKey = "movie_comments";
+function loadComments() {
+    const stored = JSON.parse(localStorage.getItem(commentsKey) || "[]");
+    const now = new Date().getTime();
+    const validComments = stored.filter(c => now - c.timestamp <= 3*24*60*60*1000);
+    localStorage.setItem(commentsKey, JSON.stringify(validComments));
+    const list = document.getElementById("commentsList");
+    list.innerHTML = "";
+    validComments.forEach(c => {
+        const html = `<div class="comment"><strong>${c.author}</strong><small>${new Date(c.timestamp).toLocaleString()}</small><p>${c.text}</p></div>`;
+        list.insertAdjacentHTML('afterbegin', html);
+    });
+}
+loadComments();
+
+document.getElementById("commentForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const form = e.target;
+    const author = form.author.value.trim();
+    const text = form.text.value.trim();
+    if(author && text){
+        const newComment = {author, text, timestamp: new Date().getTime()};
+        const stored = JSON.parse(localStorage.getItem(commentsKey) || "[]");
+        stored.push(newComment);
+        localStorage.setItem(commentsKey, JSON.stringify(stored));
+        loadComments();
+        form.reset();
+    }
+});
+</script>
+{% endblock %}

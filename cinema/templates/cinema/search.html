@@ -1,0 +1,32 @@
+{% extends "cinema/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Izlew natiyjeleri</h1>
+    <form method="get" action="{% url 'search_movies' %}" class="mb-3">
+        <input type="text" name="q" class="form-control" placeholder="Kino atin jazin..." value="{{ query }}">
+    </form>
+
+    {% if query %}
+        <p><strong>{{ results|length }}</strong> bul narse tabilmadi.</p>
+        <div class="row">
+            {% for movie in results %}
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100">
+                        <img src="{{ movie.thumbnail.url }}" class="card-img-top" alt="{{ movie.title }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ movie.title }}</h5>
+                            <p class="card-text">{{ movie.description|truncatewords:10 }}</p>
+                        </div>
+                        <div class="card-footer text-center">
+                            <a href="{{ movie.video_file.url }}" class="btn btn-primary" target="_blank">Koriw</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Izlew ushin soz kiritin</p>
+    {% endif %}
+</div>
+{% endblock %}

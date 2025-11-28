@@ -1,0 +1,172 @@
+{% extends 'cinema/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <!-- Sarlavha va Kategoriya -->
+  <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+    <h2 class="fw-bold mb-3 mb-md-0 text-warning" style="letter-spacing:1px;">
+      🎬 <span style="color:#1e3a8a;">FlicksZone</span>
+    </h2>
+
+    <div class="genre-dropdown position-relative">
+      <button class="genre-dropdown-toggle btn btn-warning btn-sm shadow" type="button" aria-expanded="false" aria-haspopup="true">
+        🎭 Kategoriyalar
+      </button>
+      <div class="genre-dropdown-menu position-absolute bg-light rounded shadow-lg p-2 mt-2 border border-warning">
+        <a class="d-block py-1 px-2 rounded {% if not selected_genre %}fw-bold bg-warning text-dark{% endif %}" href="{% url 'cinema:movie_list' %}">Barchasi</a>
+        {% for genre in genres %}
+          <a class="d-block py-1 px-2 rounded hover-bg-warning {% if selected_genre and genre.id == selected_genre.id %}fw-bold bg-warning text-dark{% endif %}" href="?genre={{ genre.id }}">{{ genre.title }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Qidiruv -->
+  <div class="search-container mb-4">
+    <form method="get" class="w-100">
+      <div class="input-group">
+        <input type="text" name="q" class="form-control bg-white text-dark border-warning shadow-sm" placeholder="🔎 Kino yoki multfilm nomini kiriting..." value="{{ request.GET.q|default:'' }}">
+        <button type="submit" class="btn btn-warning fw-bold shadow">Izlew</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Orqaga va Yo‘riqnoma -->
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+    <a href="/" class="btn btn-outline-dark mb-2 shadow-sm">⬅️ Arqaga</a>
+    <button class="btn btn-outline-warning mb-2 shadow-sm" data-bs-toggle="modal" data-bs-target="#usageModal">
+      🛈 Paydalaniw shartleri
+    </button>
+  </div>
+
+  <!-- Filmlar -->
+  <div class="row g-3">
+    {% for movie in movies %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card bg-white text-dark h-100 border-2 border-warning shadow-lg hover-scale">
+          <a href="{% url 'cinema:movie_detail' movie.id %}">
+            {% if movie.poster %}
+              <img src="{{ movie.poster.url }}" class="card-img-top" alt="{{ movie.title }}" style="height: 230px; object-fit: cover; border-bottom: 2px solid #ffc107;">
+            {% else %}
+              <img src="{% static 'images/no-image.jpg' %}" class="card-img-top" alt="No Image">
+            {% endif %}
+          </a>
+          <div class="card-body d-flex flex-column justify-content-between text-center">
+            <h6 class="card-title text-uppercase fw-bold text-dark mb-2">{{ movie.title }}</h6>
+            {% if movie.genre %}
+              <span class="badge bg-warning text-dark d-block text-center my-2">{{ movie.genre.title }}</span>
+            {% endif %}
+            <p class="small text-secondary">{{ movie.description|truncatechars:60 }}</p>
+            <a href="{% url 'cinema:movie_detail' movie.id %}" class="btn btn-warning btn-sm mt-2 fw-bold glow-btn">▶ Tamasha etiw</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="text-center text-dark py-5">
+        <p>Hazirshe hesh qanday Kino ham Multfilm joq</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Yo‘riqnoma (Modal) -->
+<div class="modal fade" id="usageModal" tabindex="-1" aria-labelledby="usageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-light text-dark border border-warning shadow-lg">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold text-warning" id="usageModalLabel">Paydalaniw shartleri</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Yopish"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-unstyled small">
+          <li>🎭 <strong>Kategoriyani tan'lan'</strong> – Tek katigorya boyinsha korsetedi.</li>
+          <li>🎬 <strong>Kino yaki Multfilm ustine basin</strong> – Tamasha etiw betine alip otedi.</li>
+          <li>⭐ <strong>Janaliqlardi korin!</strong> – Premyeralar siz ushun!</li>
+          <li>🔎 <strong>Izlew</strong> – Kino ati arqali tawa-alasiz.</li>
+        </ul>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-warning fw-bold" data-bs-dismiss="modal">Jabiw</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🔧 Stil -->
+<style>
+body {
+  background: linear-gradient(135deg, #fefefe, #f7f7f7);
+  color: #212529;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* --- Tugma yong‘in effekti --- */
+.glow-btn {
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 0px transparent;
+}
+.glow-btn:hover {
+  color: #000;
+  background-color: #ffca2c;
+  box-shadow: 0 0 15px #ffd700, 0 0 30px #ffeb3b;
+  transform: scale(1.05);
+}
+
+/* --- Kategoriya dropdown --- */
+.genre-dropdown-menu {
+  display: none;
+  z-index: 1000;
+  min-width: 160px;
+  transition: all 0.3s ease;
+}
+.genre-dropdown.show .genre-dropdown-menu {
+  display: block;
+  animation: fadeIn 0.3s ease-in-out;
+}
+.hover-bg-warning:hover {
+  background-color: #ffc107 !important;
+  color: #000 !important;
+}
+
+/* --- Karta effekti --- */
+.hover-scale {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-scale:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 193, 7, 0.7);
+}
+
+/* --- Mobil uchun --- */
+@media (max-width: 576px) {
+  h2 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+  .genre-dropdown-menu {
+    width: 100%;
+  }
+  .btn {
+    font-size: 0.9rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-5px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+<!-- 🔧 Script -->
+<script>
+document.querySelectorAll(".genre-dropdown-toggle").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const parent = btn.parentElement;
+    const isShown = parent.classList.toggle("show");
+    btn.setAttribute('aria-expanded', isShown ? 'true' : 'false');
+  });
+});
+</script>
+{% endblock %}

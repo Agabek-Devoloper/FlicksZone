@@ -1,0 +1,26 @@
+{% extends 'cinema/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container py-5 text-center">
+
+  <h1 class="text-success fw-bold mb-4">
+    👋 Dizimnen shqtiniz! 😔
+  </h1>
+
+  <p class="lead mb-4">
+    Esabıngizdan tabıslı shıqtıńız. Qayta kirisiw yamasa bas betke ótiwińiz múmkin.
+  </p>
+
+  <a href="{% url 'login' %}" class="btn btn-primary me-2">
+    🔑 Qayta kiriw
+  </a>
+
+  <a href="{% url 'movie_list' %}" class="btn btn-outline-secondary">
+    🏠 Bas bolim
+  </a>
+
+</div>
+
+{% endblock %}
